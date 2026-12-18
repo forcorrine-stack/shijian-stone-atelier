@@ -25,7 +25,13 @@ function today(){
 function loadState(){
   try{
     const raw=JSON.parse(localStorage.getItem('shijian-draw-state')||'null');
-    if(raw&&raw.date===today())return raw;
+    if(raw&&raw.date===today()){
+      return {
+        date:today(),
+        count:Number.isInteger(raw.count)?Math.min(DRAW_LIMIT,Math.max(0,raw.count)):0,
+        last:normalizeSavedResult(raw.last)
+      };
+    }
   }catch(error){}
   return {date:today(),count:0,last:null};
 }
@@ -45,6 +51,18 @@ function roll(){
   const id='SJ-'+Date.now().toString(36).toUpperCase().slice(-6)+'-'+Math.floor(random()*46656).toString(36).toUpperCase().padStart(3,'0');
   return {stone,rarity,id,at:Date.now()};
 }
+function normalizeSavedResult(value){
+  if(!value||typeof value!=='object')return null;
+  const stone=stones.find(option=>option.id===value.stone?.id);
+  const rarity=rarities.find(option=>option.id===value.rarity?.id);
+  const id=typeof value.id==='string'&&/^SJ-[A-Z0-9]{6}-[A-Z0-9]{3}$/.test(value.id)?value.id:'';
+  if(!stone||!rarity||!id)return null;
+  return {
+    stone,rarity,id,
+    at:Number.isFinite(value.at)?value.at:Date.now(),
+    name:typeof value.name==='string'?value.name.slice(0,32):''
+  };
+}
 function toast(message){
   const node=$('#toast');node.textContent=message;node.classList.add('show');
   clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('show'),2200);
@@ -57,6 +75,14 @@ function updateCount(){
 function updateDrawAgain(){
   const left=Math.max(0,DRAW_LIMIT-storedState.count);
   $('#draw-again').hidden=!result||left===0;
+}
+function clearLocalData(){
+  try{localStorage.removeItem('shijian-draw-state')}catch(error){}
+  storedState={date:today(),count:0,last:null};result=null;
+  reveal.hidden=true;orb.classList.remove('opened','drawing');orb.querySelector('b').textContent='DRAW';
+  $('#draw-again').hidden=true;$('#draw-title').textContent='01 · OPEN THE VEIN';
+  $('#result').hidden=true;makeButton.disabled=true;makeButton.textContent='Create my collector card';
+  nameInput.value='';updateCount();toast('Local draw data cleared.');
 }
 function showResult(item,animateCard=true){
   const {stone,rarity}=item;
@@ -180,7 +206,7 @@ function claim(){
   const body=[
     'Hello Shijian,',
     '',
-    'I would like to ask whether a numbered physical option is available for this free draw result.',
+    'I would like to ask whether a physical option is available for this free draw result.',
     '',
     'Collector name: '+name,
     'Stone: '+result.stone.name,
@@ -228,6 +254,7 @@ async function init(){
   $('#claim-card').onclick=claim;
   $('#share-card').onclick=share;
   $('#copy-invite').onclick=()=>copy(location.href.split('#')[0],'Invite link copied.');
+  $('#clear-local').onclick=clearLocalData;
 }
 init();
 })();

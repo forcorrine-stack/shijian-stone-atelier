@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#071713">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <title>The First Stone | Free Shijian Collector Card Draw</title>
   <meta name="description" content="Draw one of four original xianxia-inspired stones and create a free digital collector card. Odds are published. No purchase necessary.">
   <meta property="og:title" content="The First Stone | A free Shijian draw">
@@ -30,6 +32,7 @@
     <section class="draw-stage" aria-labelledby="draw-title">
       <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <p class="step" id="draw-title">01 · OPEN THE VEIN</p>
+      <p class="visual-notice">DIGITAL CONCEPT · LORE VISUAL · FREE · NO CASH VALUE</p>
       <div class="orb-wrap">
         <div class="ring ring-a"></div><div class="ring ring-b"></div>
         <button class="orb" id="draw-button" aria-label="Draw a free stone">
@@ -61,7 +64,7 @@
           <p id="result-lore"></p>
           <div class="card-id">LOCAL REFERENCE CODE <b id="card-id"></b></div>
           <button class="primary" id="download-card">Download card</button>
-          <button class="secondary" id="claim-card">Ask about a numbered card</button>
+          <button class="secondary" id="claim-card">Ask whether a physical option exists</button>
           <button class="secondary" id="share-card">Share result</button>
           <button class="text" id="copy-invite">Copy invite link</button>
           <p class="fine">Free digital collectible. No cash value. This browser-generated code does not reserve a physical number or prove ownership. The stone image is an illustration; a physical listing must show the exact item and delivered price separately.</p>
@@ -85,11 +88,17 @@
           <div><b>16%</b><span>Moon-Foil</span><small>Each of the four stones: 4%</small></div>
           <div><b>4%</b><span>Celestial</span><small>Each of the four stones: 1%</small></div>
         </div>
-        <p>This is a free digital draw with no purchase necessary and no cash value. Odds apply to each draw and do not change based on spending. The page does not sell random physical goods. Any paid physical set must disclose its exact contents before checkout. Not a gambling product. If you are under 18, use the draw with a parent or guardian’s permission.</p>
+        <p>This is a free digital draw with no purchase necessary and no cash value. Odds apply to each draw and do not change based on spending. The page does not sell random physical goods. Any paid physical set must disclose its exact contents before checkout. If you are under 18, use the draw with a parent or guardian’s permission.</p>
       </details>
     </section>
+
+    <section class="draw-privacy">
+      <div><p class="step">LOCAL DATA</p><h2>Your draw stays on this device.</h2><p>The draw count, last result and collector name are stored in this browser. Clear them here or through your browser settings. This action only resets the local copy; it cannot change a record elsewhere because no draw result is submitted to a server.</p></div>
+      <button class="text" id="clear-local" type="button">Clear local draw data</button>
+    </section>
   </main>
-  <footer><a href="en.html">Shijian Studio · Fuzhou</a><span>Free digital draw · Odds published · No purchase necessary · <a href="#" data-email-link>Email</a></span></footer>
+  <footer><a href="en.html">Shijian Studio · Fuzhou</a><span>Free digital draw · Odds published · No purchase necessary · <a href="trust-en.html">Draw &amp; privacy notice</a> · <a href="#" data-email-link>Email</a></span></footer>
   <div class="toast" id="toast" role="status"></div>
+  <noscript><p class="noscript-note">The free draw and card creator need JavaScript. No draw data is submitted to a server.</p></noscript>
 </body>
 </html>

@@ -5,6 +5,7 @@
 - `index.html`：中文主站。
 - `en.html` + `en.js`：英文落地页，面向美国、日本、韩国及其他英语用户。
 - `draw.html` + `draw.js` + `draw.css`：免费数字抽卡台，3 次/天，概率公开。
+- `trust.html` / `trust-en.html`：中英文公开说明，覆盖真实与概念、AI 画面标注、免费抽卡、本地存储、隐私联络、本地参考码和跨境成交边界。
 - `main.js`：中文站交互、三维石、鉴藏卡下载、询盘。
 - `mineral.js`：WebGL 程序化灵石渲染。
 - `media/`：石材图、馆藏照片、离线卡片底图。
@@ -22,7 +23,7 @@ window.SHIJIAN_CONFIG = {
 };
 ```
 
-中文页与英文页提交意向单后会复制内容并打开预填邮件。邮箱使用 Gmail 加号别名时，可在 Gmail 中建立筛选器，把 `+shijian` 邮件自动归档。
+中文页与英文页提交意向单后会复制内容并打开预填邮件。当前配置中的 Gmail 加号别名只用于原型验证；正式推广前必须换成品牌域名下的业务邮箱，避免把个人身份长期暴露给全球访客。
 
 ## 本地预览
 
@@ -58,3 +59,18 @@ python3 -m http.server 8000
 4. 确认 `site-config.js` 的邮箱确实是业务收件箱。
 5. 把 sitemap 提交到 Google Search Console 与 Bing Webmaster Tools。
 6. 每件真实产品上架前补齐尺寸、重量、状态、材质依据、包含物与到手总价。
+7. 确认公开 HTML、JavaScript、文档和部署产物中没有个人邮箱、客户资料、API Key、云盘分享密钥或未发布提示词。
+8. 用浏览器开发者工具确认表单在 JavaScript 失败时执行 POST 回退，不会把姓名、邮箱、地区或定制内容放进 URL。
+
+## 正式站安全迁移
+
+GitHub Pages 适合当前原型，但不会读取 `_headers`，也缺少正式站需要的 CSP、防嵌入、MIME 与 Permissions 响应头。
+
+迁移到 Cloudflare Pages 时使用：
+
+- `deploy/cloudflare-pages/_headers`：预览验证后的强制执行版。
+- `deploy/cloudflare-pages/_headers.report-only`：先用 Report-Only 测试。
+- `deploy/cloudflare-pages/.well-known/security.txt.template`：替换域名和邮箱后发布。
+- `tools/csp_hashes.py`：页面 JSON-LD 变更后重算 CSP 哈希。
+
+完整风险和上线路径见上级目录的《石间-全球独立站暴露风险与安全搭建策略.md》。
