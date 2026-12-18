@@ -200,26 +200,6 @@ async function download(){
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   toast('Card downloaded.');
 }
-function claim(){
-  if(!result)return;
-  const name=nameInput.value.trim()||'Collector';
-  const body=[
-    'Hello Shijian,',
-    '',
-    'I would like to ask whether a physical option is available for this free draw result.',
-    '',
-    'Collector name: '+name,
-    'Stone: '+result.stone.name,
-    'Rarity: '+result.rarity.name,
-    'Local reference code: '+result.id,
-    'Destination country: ',
-    '',
-    'Please confirm whether a physical card is available, the exact contents and the delivered total before payment.'
-  ].join('\n');
-  const email=window.SHIJIAN_CONFIG?.contactEmail;
-  if(email)window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Question about my free Shijian draw · '+result.id)+'&body='+encodeURIComponent(body);
-  else copy(body,'Claim text copied.');
-}
 async function copy(text,message){
   try{await navigator.clipboard.writeText(text);toast(message)}
   catch{const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();document.execCommand('copy');area.remove();toast(message)}
@@ -251,7 +231,6 @@ async function init(){
   };
   $('#name-idea').onclick=()=>{const choice=aliases[Math.floor(random()*aliases.length)];nameInput.value=choice;nameInput.dispatchEvent(new Event('input'))};
   $('#download-card').onclick=download;
-  $('#claim-card').onclick=claim;
   $('#share-card').onclick=share;
   $('#copy-invite').onclick=()=>copy(location.href.split('#')[0],'Invite link copied.');
   $('#clear-local').onclick=clearLocalData;

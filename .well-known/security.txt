@@ -1,0 +1,5 @@
+Contact: https://github.com/forcorrine-stack/shijian-stone-atelier/security/advisories/new
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en, zh-CN
+Canonical: https://forcorrine-stack.github.io/shijian-stone-atelier/.well-known/security.txt
+Policy: https://forcorrine-stack.github.io/shijian-stone-atelier/trust-en.html

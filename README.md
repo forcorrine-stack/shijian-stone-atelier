@@ -23,7 +23,7 @@ window.SHIJIAN_CONFIG = {
 };
 ```
 
-中文页与英文页提交意向单后会复制内容并打开预填邮件。当前配置中的 Gmail 加号别名只用于原型验证；正式推广前必须换成品牌域名下的业务邮箱，避免把个人身份长期暴露给全球访客。
+中文页与英文页提交意向单后会要求访客确认已满 18 岁，再复制内容并打开预填邮件。当前配置中的 Gmail 加号别名只用于原型验证；正式推广前必须换成品牌域名下的业务邮箱，避免把个人身份长期暴露给全球访客。该地址曾进入公开 Git 历史，正式域名邮箱启用后还应停用当前别名。
 
 ## 本地预览
 
@@ -55,12 +55,14 @@ python3 -m http.server 8000
 
 1. 打开 `/`、`/en.html`、`/draw.html`，确认移动端无横向滚动。
 2. 在中文页和英文页各提交一次表单，确认邮件客户端打开且内容完整。
-3. 在抽卡页点击 Draw、Create card、Download、Claim、Share、Copy invite。
+3. 在抽卡页点击 Draw、Create card、Download、Share、Copy invite；确认免费抽卡没有实体奖励、兑换或购买资格入口。
 4. 确认 `site-config.js` 的邮箱确实是业务收件箱。
 5. 把 sitemap 提交到 Google Search Console 与 Bing Webmaster Tools。
 6. 每件真实产品上架前补齐尺寸、重量、状态、材质依据、包含物与到手总价。
 7. 确认公开 HTML、JavaScript、文档和部署产物中没有个人邮箱、客户资料、API Key、云盘分享密钥或未发布提示词。
 8. 用浏览器开发者工具确认表单在 JavaScript 失败时执行 POST 回退，不会把姓名、邮箱、地区或定制内容放进 URL。
+9. 运行 `python3 tools/security_release_check.py`；正式域名上线前再运行严格模式 `python3 tools/security_release_check.py --production`。
+10. 确认 `/.well-known/security.txt` 可访问；自有域名启用后把 Contact、Canonical 与 Policy 更新为品牌安全邮箱和正式政策页。
 
 ## 正式站安全迁移
 

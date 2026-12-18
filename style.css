@@ -29,6 +29,6 @@ footer{padding:34px 0 28px}.footer-main{min-height:52px;font-size:13px}.footer-l
 
 /* Launch-safety disclosures */
 .visual-label{position:absolute;left:50%;top:4%;z-index:3;transform:translateX(-50%);margin:0;padding:7px 11px;border:1px solid #fff3;border-radius:99px;background:#071814a8;color:#f6e9c8;font:10px/1.2 Georgia,"Songti SC",serif;letter-spacing:.12em;text-align:center;white-space:nowrap;backdrop-filter:blur(8px)}
-.privacy-consent{margin:0;color:#50645c;font-size:11px;line-height:1.7}.privacy-consent a{text-decoration:underline;text-underline-offset:3px}
+.privacy-consent{margin:0;color:#50645c;font-size:11px;line-height:1.7}.privacy-consent a{text-decoration:underline;text-underline-offset:3px}.privacy-consent input{accent-color:#153f35;margin:0 6px 0 0}
 .noscript-note{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;margin:0;padding:14px 18px;border-radius:12px;background:#f5e9cf;color:#172d27;box-shadow:0 8px 30px #0004;font-size:14px;text-align:center}
 @media(max-width:720px),(max-width:920px) and (orientation:portrait){.visual-label{top:2%;font-size:9px;letter-spacing:.07em}}
