@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c19">
+  <title>石间 · 灵石典藏｜让寿山石，住进你的修仙世界</title>
+  <meta name="description" content="石间位于福州。以寿山石文化中的相石、因材施艺为起点，探索修仙灵石收藏与私人定制。体验石种意象、自选道号鉴藏卡和高端纪念印章示例。浏览大都会艺术博物馆开放收藏的寿山石印章。">
+  <meta property="og:title" content="石间 · 灵石典藏">
+  <meta property="og:description" content="一块有来历的石头，一个由你命名的世界。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://forcorrine-stack.github.io/shijian-stone-atelier/">
+  <link rel="alternate" hreflang="zh-CN" href="https://forcorrine-stack.github.io/shijian-stone-atelier/">
+  <link rel="alternate" hreflang="en" href="https://forcorrine-stack.github.io/shijian-stone-atelier/en.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231c4f42'/%3E%3Cg fill='none' stroke='%23e8ddba' stroke-width='1.6'%3E%3Cpath d='m24 7 16 10v14L24 41 8 31V17z'/%3E%3Cpath d='m8 17 16 9 16-9M24 26v15M24 12l10 6-10 8-10-8z'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="site-config.js"></script>
+  <script src="mineral.js" defer></script>
+  <script src="main.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"石间 · 灵石典藏","description":"寿山石与修仙灵感收藏的独立概念网页，位于福州。以相石和因材施艺为线索，展示石种意象和私人定制流程。","inLanguage":"zh-CN","about":[{"@type":"Thing","name":"寿山石"},{"@type":"Thing","name":"修仙灵石文化及原创鉴藏设定"}]}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至内容</a>
+  <header><div class="wide bar"><a class="brand" href="#top" aria-label="石间首页"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="#ac3e27"/><g fill="none" stroke="#fff0d3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 8h26M18 8Q17 20 7 25M15 19h17v13H15zM20 22v7m6-7v7"/></g></svg>石间</a>
+    <nav aria-label="主导航"><a href="#stone" class="current">灵石典藏</a><a href="#vault">我的鉴藏卡</a><a href="draw.html">免费抽灵石</a><a href="#craft">相石工艺</a><a href="#custom">私人定制</a><a class="mobile-lang" href="en.html" hreflang="en" lang="en">English</a></nav>
+    <button class="consult" data-ask>定制咨询 <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <a class="lang" href="en.html" hreflang="en" lang="en">EN</a>
+    <button id="menu" aria-label="展开导航" aria-expanded="false"><span></span><span></span></button>
+  </div></header>
+  <main id="main">
+    <section class="hero" id="stone" aria-label="寿山石灵石典藏">
+      <div class="landscape"><img src="media/dawn.jpg" fetchpriority="high" alt=""></div><div class="mist"></div>
+      <div class="wide composition">
+        <div class="copy">
+          <p class="overline">福州寿山石 <i></i> 灵石典藏</p>
+          <h1>一念入石<span>一心入藏</span></h1>
+          <p class="sub">循着寿山石的色与纹，寻一枚属于你的灵石。</p>
+          <div class="actions"><a class="primary" href="draw.html">免费抽一枚灵石 <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="text-link" href="#custom">探索私人定制 <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        </div>
+        <div class="scene">
+          <div class="halo"></div>
+          <div class="orbit back"></div>
+          <div class="object" id="stage" tabindex="0" role="group" aria-label="拖动灵石或用左右方向键旋转，双击放大">
+            <div class="rock"><img id="fallback" src="media/stone0.webp" alt="半山晚照，蜜黄色的三维灵石"><canvas id="model" width="680" height="680" aria-hidden="true"></canvas></div>
+          </div>
+          <div class="orbit front"></div><div id="motes" aria-hidden="true"></div>
+          <div class="inspect">
+            <button id="zoom" aria-label="放大灵石" title="放大灵石" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M6.8 10h6.4M10 6.8v6.4"/></svg></button>
+            <button id="light" aria-label="切换侧光" title="切换侧光" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
+          </div>
+          <div class="hint"><svg viewBox="0 0 32 22"><path d="M21 15C34 13 33 6 16 6S-1 13 10 15l-3-4m3 4-5 2"/></svg><span>拖动旋转</span></div>
+        </div>
+        <div class="controller">
+          <div class="pagination"><button id="prev" class="circle" aria-label="上一枚"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="next" class="circle" aria-label="下一枚"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span id="number">01</span><div class="track"><b></b></div><span>04</span></div>
+          <a class="down" href="#vault" aria-label="向下浏览"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <div class="caption"><div aria-live="polite"><strong id="hero-name">半山晚照</strong><small id="stone-info">火 · 礼　/　蜜黄</small></div><button id="motion" class="circle" aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+    <section id="vault"><div class="wrap split">
+      <div class="form reveal">
+        <p class="overline">灵石鉴藏卡</p><h2>为你选的灵石，<br>落下道号。</h2>
+        <div class="choices" aria-label="切换灵石"><button data-stone="0" aria-pressed="true"><img src="media/stone0.webp" alt="">半山晚照</button><button data-stone="1" aria-pressed="false"><img src="media/stone1.webp" alt="">青山入怀</button><button data-stone="2" aria-pressed="false"><img src="media/stone2.webp" alt="">月下观澜</button><button data-stone="3" aria-pressed="false"><img src="media/stone3.webp" alt="">乙夜藏锋</button></div>
+        <p id="lore" aria-live="polite"></p>
+        <form id="vault-form"><div class="label"><label for="dao-name">入藏道号</label><button type="button" id="random-name">换个道号 ↻</button></div>
+        <input type="text" id="dao-name" maxlength="12" value="山中观月者" placeholder="最多 12 个字" required autocomplete="off">
+        <div class="actions"><button class="primary" id="save-vault">保存鉴藏卡 <span>↓</span></button><button type="button" class="text-link" data-ask="stone">咨询这款灵石 <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+        <small id="vault-message" role="status">道号仅在本机生成。卡片为原创修仙设定。</small></form>
+      </div>
+      <div class="display reveal"><div class="card" id="card-preview"><canvas id="card" width="960" height="1420" role="img" aria-label="鉴藏卡预览"></canvas><div class="foil"></div></div><span>灵石为三维设计示意</span></div>
+    </div></section>
+    <section id="craft"><div class="wrap">
+      <div class="section-head reveal"><div><p class="overline">相石工艺</p><h2>看一方印，读一块石。</h2></div><p>福州寿山石雕讲究因材施艺。落刀之前，先看石形、辨石色、顺石纹。细看三组馆藏，看看工匠把哪一处留给了天然的纹理。</p></div>
+      <div class="exhibit reveal">
+        <div class="photo"><img id="exhibit-image" loading="lazy" src="media/clouds.jpg" alt="云石纹对章"><div class="views"></div></div>
+        <div class="notes"><small>纽约大都会艺术博物馆 · 馆藏赏析</small>
+        <div class="titles"><button data-exhibit="0" aria-pressed="true"><span>01</span>云石纹对章<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><div class="story" ></div><button data-exhibit="1" aria-pressed="false"><span>02</span>田黄石兽钮印<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><div class="story" hidden></div><button data-exhibit="2" aria-pressed="false"><span>03</span>白芙蓉石瓦钮印<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><div class="story" hidden></div></div></div>
+      </div>
+    </div></section>
+    <section id="custom"><div class="wrap reveal"><p class="overline">私人定制</p><h2>将心意，刻进石里。</h2>
+      <div class="orders"><button data-work="0" aria-pressed="true"><small>01</small><h3>私人印章</h3><p>从姓名、字号或一句座右铭开始，商定印面大小、篆法和印钮。</p><i></i></button><button data-work="1" aria-pressed="false"><small>02</small><h3>纪念雕件</h3><p>为一处故乡山水、一段共同记忆选料，依石形勾勒草图。</p><i></i></button><button data-work="2" aria-pressed="false"><small>03</small><h3>案头雅礼</h3><p>确定赠礼对象、数量和预算，再讨论题材、落款与包装。</p><i></i></button></div>
+      <div class="actions"><button class="primary" data-ask id="order">咨询私人印章 <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><span>选料与报价确认后，再安排制作和寄送。</span></div>
+    </div></section>
+    <section id="questions" class="wrap split reveal"><div><p class="overline">收藏指南</p><h2>入藏答疑</h2></div><div>
+      <details open><summary>寿山石和修仙灵石有什么关系？</summary><p>寿山石产于福建福州一带，常用于雕刻和制印。我们把传统的相石过程写进修仙故事，你可以观察虚拟石头的色泽与纹路，选择寓意，给鉴藏卡署名。</p></details>
+      <details><summary>网页上的石头是现货吗？</summary><p>四款灵石是可旋转的三维设计。相石工艺区的照片来自大都会艺术博物馆开放馆藏，仅供欣赏。实物选购需另行核对单件照片、尺寸、重量、来源与报价。</p></details>
+      <details><summary>鉴藏卡能用于材质鉴定吗？</summary><p>卡上的五行、卦名和道号用于故事收藏。材质鉴定须以对应实物的检测报告为准。灵石名称不代表矿物品种、价格等级或超自然功效。</p></details>
+      <details><summary>海外定制需要准备什么？</summary><p>建议先说明用途、刻字、预算、收件地区和期望日期。选定石料和设计后，逐项确认制作费、交期、国际运费及税费。本站可整理咨询文字，发送需通过你自己的联络渠道。</p></details>
+    </div></section>
+  </main>
+  <footer><div class="wide footer-main"><a class="brand" href="#top" aria-label="石间首页"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="#ac3e27"/><g fill="none" stroke="#fff0d3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 8h26M18 8Q17 20 7 25M15 19h17v13H15zM20 22v7m6-7v7"/></g></svg>石间</a><span>© 石间典藏　·　中国福州</span><div class="footer-links"><a href="draw.html">免费抽卡</a><a href="en.html" hreflang="en">English</a><a href="#top">回到顶部 ↑</a></div></div><p class="compliance">本页作品为现代工艺与原创修仙设定的概念展示；鉴藏卡是品牌收藏卡，不是实验室检测证书，也不代表投资价值。跨境订单的商品价、运费、目的地税费与支付费在书面报价中分项列明，买家付款前确认到手总价。</p></footer>
+  <dialog class="modal" id="inquiry" aria-labelledby="inquiry-title">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="close-inquiry" aria-label="关闭定制表单">×</button>
+      <p class="eyebrow">石间 · 意向单</p><h2 id="inquiry-title">从一句心意开始。</h2><p class="modal-sub" id="inquiry-intro">填写后会自动复制意向单并打开邮件；你也可以把内容粘贴到任意聊天窗口。</p>
+      <form id="custom-form" class="inquiry-grid">
+        <label class="field">我想了解<select name="interest" id="interest"><option>私人定制 · 印章或纪念雕件</option><option>企业礼赠</option><option>灵石鉴藏卡</option></select></label>
+        <label class="field">如何称呼你<input name="name" autocomplete="name" placeholder="姓名或道号"></label>
+        <label class="field">目的国家或地区<input name="region" autocomplete="country-name" placeholder="例如新加坡"></label>
+        <label class="field">回信邮箱<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+        <label class="field">预算区间（人民币）<select name="budget"><option>先聊聊，之后再定预算</option><option>100 元以内意向</option><option>100—500 元</option><option>500—2000 元</option><option>2000 元以上</option></select></label>
+        <label class="field">希望何时收到<input name="date" type="date"></label>
+        <label class="field full">你的想法或心仪石款<textarea name="brief" placeholder="例如：想刻一个字送给创业者，喜欢青绿石纹。"></textarea></label>
+        <div class="modal-bottom full"><p id="copy-state" aria-live="polite">提交后会复制文字并打开邮件。发送前请核对内容。</p><button type="submit" class="primary" id="copy-inquiry">复制并发送邮件</button></div>
+      </form>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071713">
+  <title>The First Stone | Free Shijian Collector Card Draw</title>
+  <meta name="description" content="Draw one of four original xianxia-inspired stones and create a free digital collector card. Odds are published. No purchase necessary.">
+  <meta property="og:title" content="The First Stone | A free Shijian draw">
+  <meta property="og:description" content="Four stones. Three rarities. One story that begins with you.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231c4f42'/%3E%3Cg fill='none' stroke='%23e8ddba' stroke-width='1.6'%3E%3Cpath d='m24 7 16 10v14L24 41 8 31V17z'/%3E%3Cpath d='m8 17 16 9 16-9M24 26v15M24 12l10 6-10 8-10-8z'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="canonical" href="https://forcorrine-stack.github.io/shijian-stone-atelier/draw.html">
+  <link rel="stylesheet" href="draw.css">
+  <script src="site-config.js" defer></script>
+  <script src="draw.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="en.html"><span>石间</span> SHIJIAN</a><nav><a href="en.html">Collection</a><a href="index.html" lang="zh-CN">中文</a></nav></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">THE FIRST STONE · FREE DIGITAL DRAW</p>
+      <h1>Four stones.<br><i>One begins with you.</i></h1>
+      <p class="lead">Draw a stone, name its keeper and create a digital collector card you can keep or share. No purchase is needed.</p>
+    </section>
+
+    <section class="draw-stage" aria-labelledby="draw-title">
+      <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="step" id="draw-title">01 · OPEN THE VEIN</p>
+      <div class="orb-wrap">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <button class="orb" id="draw-button" aria-label="Draw a free stone">
+          <span class="orb-core"></span><span class="orb-glint"></span>
+          <b>DRAW</b><small>free · 3 per day</small>
+        </button>
+        <div class="reveal-card" id="reveal-card" hidden>
+          <img id="result-image" alt="">
+          <div class="reveal-copy"><small id="result-rarity"></small><h2 id="result-name"></h2><p id="result-element"></p></div>
+        </div>
+      </div>
+      <p class="draw-count" id="draw-count" aria-live="polite">3 free draws available today.</p>
+      <button class="text" id="draw-again" type="button" hidden>Draw another stone</button>
+      <div class="name-row">
+        <label for="collector-name">Collector name</label>
+        <input id="collector-name" maxlength="32" placeholder="Name your keeper" autocomplete="nickname">
+        <button id="name-idea" type="button">Suggest ↻</button>
+      </div>
+      <button class="primary" id="make-card" disabled>Create my collector card</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <p class="step">03 · THE CARD IS READY</p>
+      <div class="result-grid">
+        <div class="canvas-shell"><canvas id="card-canvas" width="1080" height="1440" aria-label="Your collector card"></canvas></div>
+        <div class="result-actions">
+          <p class="rarity-line" id="rarity-line"></p>
+          <h2 id="result-heading"></h2>
+          <p id="result-lore"></p>
+          <div class="card-id">COLLECTION ID <b id="card-id"></b></div>
+          <button class="primary" id="download-card">Download card</button>
+          <button class="secondary" id="claim-card">Claim this card by email</button>
+          <button class="secondary" id="share-card">Share result</button>
+          <button class="text" id="copy-invite">Copy invite link</button>
+          <p class="fine">Free digital collectible. No cash value. The stone image is an illustration; a physical listing must show the exact item and delivered price separately.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div><p class="step">04 · WHAT HAPPENS NEXT</p><h2>From a draw<br>to a real object.</h2></div>
+      <div class="steps">
+        <article><span>01</span><h3>Keep the card</h3><p>Your result and collector name are stored locally in this browser. Download the image before clearing site data.</p></article>
+        <article><span>02</span><h3>Claim a number</h3><p>Email the result to request a numbered card. We confirm availability, delivery cost and the exact physical option before payment.</p></article>
+        <article><span>03</span><h3>Invite a reader</h3><p>Share the free draw with a fellow cultivation reader. New visitors can draw without buying anything.</p></article>
+      </div>
+    </section>
+
+    <section class="odds">
+      <details open><summary>Published odds and fair-play rules</summary>
+        <div class="odds-grid">
+          <div><b>80%</b><span>Quiet Vein</span><small>Each of the four stones: 20%</small></div>
+          <div><b>16%</b><span>Moon-Foil</span><small>Each of the four stones: 4%</small></div>
+          <div><b>4%</b><span>Celestial</span><small>Each of the four stones: 1%</small></div>
+        </div>
+        <p>This is a free digital draw with no purchase necessary and no cash value. Odds apply to each draw and do not change based on spending. The page does not sell random physical goods. Any paid physical set must disclose its exact contents before checkout. Not a gambling product.</p>
+      </details>
+    </section>
+  </main>
+  <footer><a href="en.html">Shijian Studio · Fuzhou</a><span>Free digital draw · Odds published · No purchase necessary</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

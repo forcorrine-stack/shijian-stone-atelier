@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://forcorrine-stack.github.io/shijian-stone-atelier/sitemap.xml
