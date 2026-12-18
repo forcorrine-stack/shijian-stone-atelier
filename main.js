@@ -217,14 +217,8 @@ find('#close-inquiry').onclick=()=>modal.close();modal.onclick=event=>{if(event.
 form.onsubmit=async event=>{
   event.preventDefault();const info=new FormData(form);
   const draft=['石间 · 定制意向单',...[['interest','意向'],['name','称呼'],['region','收件地区'],['email','回信邮箱'],['budget','预算（人民币）'],['date','期待收货日期'],['brief','想法']].flatMap(([key,label])=>String(info.get(key)||'').trim()?[label+'：'+String(info.get(key)).trim()]:[])].join('\n');
-  try{await navigator.clipboard.writeText(draft);state.textContent='意向单已复制。'+(window.SHIJIAN_CONFIG?.contactEmail?'正在打开邮件，发送前请核对。':'请粘贴至聊天或邮件，自行发送。')}
-  catch{manual.value=draft;manual.hidden=false;manual.focus();manual.select();state.textContent='请手动复制下方文字，核对后自行发送。'}
-  const email=window.SHIJIAN_CONFIG?.contactEmail;
-  if(email){
-    const subject=encodeURIComponent('石间 · 定制意向单｜'+(String(info.get('name')||'').trim()||'新咨询'));
-    const body=encodeURIComponent(draft);
-    setTimeout(()=>{window.location.href='mailto:'+email+'?subject='+subject+'&body='+body},180);
-  }
+  try{await navigator.clipboard.writeText(draft);state.textContent='意向草稿已复制。当前原型不会发送或上传；请在你确认官方联络渠道后再使用。'}
+  catch{manual.value=draft;manual.hidden=false;manual.focus();manual.select();state.textContent='请手动复制下方草稿。当前原型不会发送或上传。'}
 };
 const links=all('nav a'),sky=find('.landscape img');
 function scrollUpdate(){

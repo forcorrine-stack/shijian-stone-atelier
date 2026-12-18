@@ -190,13 +190,8 @@ find('#close-inquiry').onclick=()=>modal.close();modal.onclick=event=>{if(event.
 form.onsubmit=async event=>{
   event.preventDefault();const info=new FormData(form);
   const draft=['Shijian · Inquiry',...[['interest','Interest'],['name','Name'],['region','Destination'],['email','Reply email'],['budget','Budget'],['date','Preferred delivery'],['brief','Idea']].flatMap(([key,label])=>String(info.get(key)||'').trim()?[label+': '+String(info.get(key)).trim()]:[])].join('\n');
-  try{await navigator.clipboard.writeText(draft);state.textContent='Brief copied.'+(window.SHIJIAN_CONFIG?.contactEmail?' Opening your email app now.':' Paste it into your email or chat.')}
-  catch{manual.value=draft;manual.hidden=false;manual.focus();manual.select();state.textContent='Please copy the text below and send it to us.'}
-  const email=window.SHIJIAN_CONFIG?.contactEmail;
-  if(email){
-    const subject=encodeURIComponent('Shijian inquiry | '+(String(info.get('name')||'').trim()||'New collector'));
-    setTimeout(()=>{window.location.href='mailto:'+email+'?subject='+subject+'&body='+encodeURIComponent(draft)},180);
-  }
+  try{await navigator.clipboard.writeText(draft);state.textContent='Draft copied. This prototype does not send or upload anything; use the draft only after confirming an official contact channel.'}
+  catch{manual.value=draft;manual.hidden=false;manual.focus();manual.select();state.textContent='Please copy the draft below. This prototype does not send or upload it.'}
 };
 const links=all('nav a'),sky=find('.landscape img');
 function scrollUpdate(){

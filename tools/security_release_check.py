@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Run repeatable privacy and release checks on the static Shijian site.
 
-The prototype mode reports production blockers without failing on known,
-temporary dependencies such as the current Gmail contact address. The
-production mode treats those items as release failures.
+Both modes fail on personal email addresses. Production mode also requires
+the public security evidence files and a complete Cloudflare header package.
+The current prototype intentionally keeps the inquiry draft local, so any
+published mailto path without a configured business mailbox is a failure.
 """
 
 from __future__ import annotations
@@ -80,6 +81,10 @@ FORM_TAG = re.compile(r"<form\b[^>]*>", re.IGNORECASE)
 METHOD_ATTR = re.compile(r'\bmethod\s*=\s*["\']([^"\']+)', re.IGNORECASE)
 URL_FIELDS = re.compile(
     r"(?:canonical|hreflang|og:url|twitter:url).{0,200}https?://([^/\"'< ]+)",
+    re.IGNORECASE,
+)
+CONTACT_EMAIL_VALUE = re.compile(
+    r"\bcontactEmail\s*:\s*[\"']([^\"']*)[\"']",
     re.IGNORECASE,
 )
 
@@ -175,8 +180,7 @@ def main() -> int:
             if pattern.search(source):
                 errors.append(f"Possible {label} in {relative}")
         if PERSONAL_EMAIL.search(source):
-            target = errors if args.production else warnings
-            target.append(f"Personal email address remains in {relative}")
+            errors.append(f"Personal email address remains in {relative}")
         if "example.com" in source and relative.as_posix() in {
             ".well-known/security.txt",
             "site-config.js",
@@ -217,6 +221,29 @@ def main() -> int:
                 "schema.org",
             }:
                 warnings.append(f"{path.name}: review canonical/social host {host}")
+
+    config_path = root / "site-config.js"
+    contact_email = ""
+    if config_path.is_file():
+        match = CONTACT_EMAIL_VALUE.search(
+            config_path.read_text(encoding="utf-8")
+        )
+        if match:
+            contact_email = match.group(1).strip()
+    if not contact_email:
+        for path in sorted(
+            item
+            for item in root.rglob("*")
+            if item.is_file()
+            and item.suffix.lower() in {".html", ".js"}
+            and ".git" not in item.parts
+        ):
+            source = path.read_text(encoding="utf-8")
+            if "mailto:" in source.lower() or "data-email-link" in source.lower():
+                errors.append(
+                    f"{path.relative_to(root)} exposes an email path while "
+                    "contactEmail is empty"
+                )
 
     hashes: list[str] = []
     for path in html_paths:

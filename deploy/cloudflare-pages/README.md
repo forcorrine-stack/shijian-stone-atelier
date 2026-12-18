@@ -5,7 +5,7 @@
 ## 发布方法
 
 1. 先在 Cloudflare Pages 建立预览环境，把 `_headers.report-only` 临时复制为 `_headers`，观察浏览器控制台是否出现 CSP 拦截。
-2. 依次验证中文首页的 3D 旋转、石材切换、鉴藏卡下载、邮件预填，以及抽卡页的 Draw、Create、Download、Share 和 Claim。
+2. 依次验证中文首页的 3D 旋转、石材切换、鉴藏卡下载、本机询价草稿，以及抽卡页的 Draw、Create、Download、Share 和边界说明链接。
 3. 验证通过后，将本目录的 `_headers` 放到发布根目录，重新部署正式预览环境。
 4. 用 `curl -I` 检查响应头，不能只看 HTML 里的 meta 标签。
 
