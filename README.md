@@ -62,7 +62,9 @@ python3 -m http.server 8000
 7. 确认公开 HTML、JavaScript、文档和部署产物中没有个人邮箱、客户资料、API Key、云盘分享密钥或未发布提示词。
 8. 用浏览器开发者工具确认表单在 JavaScript 失败时执行 POST 回退，不会把姓名、邮箱、地区或定制内容放进 URL。
 9. 运行 `python3 tools/security_release_check.py`；正式域名上线前再运行严格模式 `python3 tools/security_release_check.py --production`。
-10. 确认 `/.well-known/security.txt` 可访问；自有域名启用后把 Contact、Canonical 与 Policy 更新为品牌安全邮箱和正式政策页。
+10. 运行 `python3 tools/check_live_security.py` 检查公网五个页面的 HTTP 安全响应头、HTTPS、通配 CORS、敏感路径与 `security.txt`；GitHub Pages 原型会有预期警告。
+11. 自有品牌域名迁移后运行 `python3 tools/check_live_security.py --base-url https://品牌域名/ --production`；该模式必须 0 错误后才能称生产站。
+12. 确认 `/.well-known/security.txt` 可访问；自有域名启用后把 Contact、Canonical 与 Policy 更新为品牌安全邮箱和正式政策页。
 
 ## 正式站安全迁移
 

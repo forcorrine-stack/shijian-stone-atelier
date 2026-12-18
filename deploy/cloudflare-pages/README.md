@@ -8,6 +8,7 @@
 2. 依次验证中文首页的 3D 旋转、石材切换、鉴藏卡下载、本机询价草稿，以及抽卡页的 Draw、Create、Download、Share 和边界说明链接。
 3. 验证通过后，将本目录的 `_headers` 放到发布根目录，重新部署正式预览环境。
 4. 用 `curl -I` 检查响应头，不能只看 HTML 里的 meta 标签。
+5. 运行 `python3 tools/check_live_security.py --base-url https://预览域名/ --production`；确认预览域名始终 HTTPS，并在绑定最终品牌域名后再次运行同一生产门禁。
 
 ```bash
 curl -I https://preview.example.com/
