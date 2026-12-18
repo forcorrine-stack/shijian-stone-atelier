@@ -18,7 +18,10 @@ const orb=$('#draw-button'),reveal=$('#reveal-card'),resultImage=$('#result-imag
 const nameInput=$('#collector-name'),makeButton=$('#make-card'),countLabel=$('#draw-count');
 const DRAW_LIMIT=3;
 
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){
+  const now=new Date();
+  return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
 function loadState(){
   try{
     const raw=JSON.parse(localStorage.getItem('shijian-draw-state')||'null');
@@ -48,7 +51,7 @@ function toast(message){
 }
 function updateCount(){
   const left=Math.max(0,DRAW_LIMIT-storedState.count);
-  countLabel.textContent=left?left+' free draw'+(left===1?'':'s')+' available today.':'Today’s free draws are complete. Return after midnight or open on another browser.';
+  countLabel.textContent=left?left+' free draw'+(left===1?'':'s')+' available today.':'Today’s free draws are complete. Return tomorrow.';
   orb.disabled=left===0;orb.querySelector('small').textContent=left?'free · '+left+' left today':'come back tomorrow';
 }
 function updateDrawAgain(){
@@ -148,7 +151,7 @@ async function paintCard(){
   context.textAlign='left';context.fillStyle='#9f9d91';context.font='18px Georgia,serif';context.fillText('C O L L E C T O R   N A M E',145,1270);
   context.fillStyle='#f7edd4';context.font='42px "Iowan Old Style",Georgia,serif';context.fillText(name,145,1324,790);
   context.fillStyle='#969589';context.font='17px Georgia,serif';context.fillText('FUZHOU  ·  ORIGINAL XIANXIA LORE  ·  FREE DIGITAL COLLECTIBLE',145,1370);
-  context.textAlign='right';context.fillStyle=rarity.color;context.fillText(id,width-145,1370);
+  context.textAlign='right';context.fillStyle=rarity.color;context.fillText('REF '+id,width-145,1370);
   return canvas;
 }
 async function makeCard(){
@@ -177,18 +180,18 @@ function claim(){
   const body=[
     'Hello Shijian,',
     '',
-    'I would like to claim/request a numbered version of this free draw.',
+    'I would like to ask whether a numbered physical option is available for this free draw result.',
     '',
     'Collector name: '+name,
     'Stone: '+result.stone.name,
     'Rarity: '+result.rarity.name,
-    'Collection ID: '+result.id,
+    'Local reference code: '+result.id,
     'Destination country: ',
     '',
     'Please confirm whether a physical card is available, the exact contents and the delivered total before payment.'
   ].join('\n');
   const email=window.SHIJIAN_CONFIG?.contactEmail;
-  if(email)window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Claim my Shijian card · '+result.id)+'&body='+encodeURIComponent(body);
+  if(email)window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Question about my free Shijian draw · '+result.id)+'&body='+encodeURIComponent(body);
   else copy(body,'Claim text copied.');
 }
 async function copy(text,message){
